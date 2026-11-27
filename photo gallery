@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Travel Gallery</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f3fa;
+            text-align: center;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: 80%;
+            margin: 30px auto;
+        }
+
+        .tile {
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tile:hover {
+            transform: scale(1.05);
+        }
+
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .big-tile {
+            width: 300px;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+            border-radius: 10px;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 35px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Travel Gallery</h2>
+
+    <div class="gallery">
+
+        <div class="tile"
+        style="background:linear-gradient(45deg,#36c6a5,#1261a0)"
+        onclick="openBox(this)">Mountain</div>
+
+        <div class="tile"
+        style="background:linear-gradient(45deg,#20c5d5,#5578df)"
+        onclick="openBox(this)">Beach</div>
+
+        <div class="tile"
+        style="background:linear-gradient(45deg,#4caf50,#a5df50)"
+        onclick="openBox(this)">Forest</div>
+
+        <div class="tile"
+        style="background:linear-gradient(45deg,#ff9800,#ffd000)"
+        onclick="openBox(this)">Desert</div>
+
+        <div class="tile"
+        style="background:linear-gradient(45deg,#563b80,#344e85)"
+        onclick="openBox(this)">City</div>
+
+        <div class="tile"
+        style="background:linear-gradient(45deg,#00bcd4,#0066ff)"
+        onclick="openBox(this)">Lake</div>
+
+    </div>
+
+    <div id="lightbox" class="lightbox hidden"
+         onclick="closeBox(event)">
+
+        <span class="close" onclick="hideBox()">×</span>
+
+        <div id="bigTile" class="big-tile"></div>
+
+    </div>
+
+    <script>
+
+        function openBox(tile) {
+            let box = document.getElementById("lightbox");
+            let big = document.getElementById("bigTile");
+
+            big.innerHTML = tile.innerHTML;
+            big.style.background = tile.style.background;
+
+            box.classList.remove("hidden");
+        }
+
+        function hideBox() {
+            document.getElementById("lightbox")
+            .classList.add("hidden");
+        }
+
+        function closeBox(event) {
+            if (event.target.id === "lightbox") {
+                hideBox();
+            }
+        }
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Travel Gallery</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f3fa;
+            text-align: center;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: 80%;
+            margin: 30px auto;
+        }
+
+        .tile {
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tile:hover {
+            transform: scale(1.05);
+        }
+
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .big-tile {
+            width: 300px;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+            border-radius: 10px;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 35px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Travel Gallery</h2>
+
+    <div class="gallery">
+
+        <div class="tile"
+        style="background:linear-gradient(45deg,#36c6a5,#1261a0)"
+        onclick="openBox(this)">Mountain</div>
+
+        <div class="tile"
+        style="background:linear-gradient(45deg,#20c5d5,#5578df)"
+        onclick="openBox(this)">Beach</div>
+
+        <div class="tile"
+        style="background:linear-gradient(45deg,#4caf50,#a5df50)"
+        onclick="openBox(this)">Forest</div>
+
+        <div class="tile"
+        style="background:linear-gradient(45deg,#ff9800,#ffd000)"
+        onclick="openBox(this)">Desert</div>
+
+        <div class="tile"
+        style="background:linear-gradient(45deg,#563b80,#344e85)"
+        onclick="openBox(this)">City</div>
+
+        <div class="tile"
+        style="background:linear-gradient(45deg,#00bcd4,#0066ff)"
+        onclick="openBox(this)">Lake</div>
+
+    </div>
+
+    <div id="lightbox" class="lightbox hidden"
+         onclick="closeBox(event)">
+
+        <span class="close" onclick="hideBox()">×</span>
+
+        <div id="bigTile" class="big-tile"></div>
+
+    </div>
+
+    <script>
+
+        function openBox(tile) {
+            let box = document.getElementById("lightbox");
+            let big = document.getElementById("bigTile");
+
+            big.innerHTML = tile.innerHTML;
+            big.style.background = tile.style.background;
+
+            box.classList.remove("hidden");
+        }
+
+        function hideBox() {
+            document.getElementById("lightbox")
+            .classList.add("hidden");
+        }
+
+        function closeBox(event) {
+            if (event.target.id === "lightbox") {
+                hideBox();
+            }
+        }
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                hideBox();
+            }
+        });
+
+    </script>
+
+</body>
+</html>
+
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                hideBox();
+            }
+        });
+
+    </script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Travel Gallery</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f3fa;
+            text-align: center;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: 80%;
+            margin: 30px auto;
+        }
+
+        .tile {
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tile:hover {
+            transform: scale(1.05);
+        }
+
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .big-tile {
+            width: 300px;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+            border-radius: 10px;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 35px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Travel Gallery</h2>
+
+    <div class="gallery">
+
+        <div class="tile"
+        style="background:linear-gradient(45deg,#36c6a5,#1261a0)"
+        onclick="openBox(this)">Mountain</div>
+
+        <div class="tile"
+        style="background:linear-gradient(45deg,#20c5d5,#5578df)"
+        onclick="openBox(this)">Beach</div>
+
+        <div class="tile"
+        style="background:linear-gradient(45deg,#4caf50,#a5df50)"
+        onclick="openBox(this)">Forest</div>
+
+        <div class="tile"
+        style="background:linear-gradient(45deg,#ff9800,#ffd000)"
+        onclick="openBox(this)">Desert</div>
+
+        <div class="tile"
+        style="background:linear-gradient(45deg,#563b80,#344e85)"
+        onclick="openBox(this)">City</div>
+
+        <div class="tile"
+        style="background:linear-gradient(45deg,#00bcd4,#0066ff)"
+        onclick="openBox(this)">Lake</div>
+
+    </div>
+
+    <div id="lightbox" class="lightbox hidden"
+         onclick="closeBox(event)">
+
+        <span class="close" onclick="hideBox()">×</span>
+
+        <div id="bigTile" class="big-tile"></div>
+
+    </div>
+
+    <script>
+
+        function openBox(tile) {
+            let box = document.getElementById("lightbox");
+            let big = document.getElementById("bigTile");
+
+            big.innerHTML = tile.innerHTML;
+            big.style.background = tile.style.background;
+
+            box.classList.remove("hidden");
+        }
+
+        function hideBox() {
+            document.getElementById("lightbox")
+            .classList.add("hidden");
+        }
+
+        function closeBox(event) {
+            if (event.target.id === "lightbox") {
+                hideBox();
+            }
+        }
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                hideBox();
+            }
+        });
+
+    </script>
+
+</body>
+</html>
